@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRIVERSE | A Universe of Stories</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <script>
+function logoutIRIVERSE() {
+    if (confirm("Are you sure you want to log out of IRIVERSE?")) {
+        localStorage.removeItem("iriverseLoggedIn");
+        localStorage.removeItem("iriverseName");
+        localStorage.removeItem("iriverseUserEmail");
+
+        window.location.href = "login.html";
+    }
+}
+  </script>
+  <script>
+if (localStorage.getItem("iriverseLoggedIn") !== "true") {
+    window.location.href = "login.html";
+}
+  </script>
+
+<div id="app">
+
+    <header class="top-header">
+        <a href="index.html" class="brand">
+            <img src="logo.png" alt="IRIVERSE Logo" class="logo">
+            <span>IRIVERSE</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle">☰</button>
+    </header>
+
+    <nav class="sidebar" id="sidebar">
+        <div class="nav-title">MENU</div>
+
+        <a href="#home" class="nav-link active" data-page="home">
+            <span>⌂</span> Home
+        </a>
+
+        <a href="#discover" class="nav-link" data-page="discover">
+            <span>⌕</span> Discover
+        </a>
+
+        <a href="#library" class="nav-link" data-page="library">
+            <span>▣</span> My Library
+        </a>
+
+        <a href="#favorites" class="nav-link" data-page="favorites">
+            <span>♥</span> Favorites
+        </a>
+
+        <a href="#profile" class="nav-link" data-page="profile">
+            <span>♙</span> Profile
+        </a>
+
+        <div class="sidebar-bottom">
+            <p>Lost in a story?</p>
+            <small>Find your own universe in IRIVERSE.</small>
+        </div>
+    </nav>
+
+    <main class="main-content">
+
+        <!-- HOME -->
+        <section class="page-section active" id="home">
+
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <span class="eyebrow">WELCOME TO YOUR UNIVERSE</span>
+                    <h1>Stories that make<br>you <span>feel.</span></h1>
+                    <p>
+                        Escape reality. Fall in love.
+                        Discover a universe beyond words.
+                    </p>
+                    <button class="primary-btn" onclick="goToPage('discover')">
+                        Explore Stories →
+                    </button>
+                </div>
+
+                <div class="banner-stars">✦ ✧ ⋆</div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">HANDPICKED FOR YOU</span>
+                    <h2>Featured Story</h2>
+                </div>
+            </div>
+
+            <div id="featuredBook"></div>
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">START YOUR NEXT JOURNEY</span>
+                    <h2>Popular Stories</h2>
+                </div>
+                <button class="text-btn" onclick="goToPage('discover')">
+                    See all →
+                </button>
+            </div>
+
+            <div class="book-grid" id="popularBooks"></div>
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">YOUR STORIES</span>
+                    <h2>Continue Reading</h2>
+                </div>
+            </div>
+
+            <div id="continueReading"></div>
+
+        </section>
+
+        <!-- DISCOVER -->
+        <section class="page-section" id="discover">
+
+            <div class="page-title">
+                <span class="eyebrow">EXPLORE THE UNIVERSE</span>
+                <h1>Discover</h1>
+                <p>Find the story that speaks to your heart.</p>
+            </div>
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search titles or genres..."
+                >
+            </div>
+
+            <div class="category-list" id="categoryList">
+                <button class="category-btn active" data-category="All">All</button>
+                <button class="category-btn" data-category="Romance">Romance</button>
+                <button class="category-btn" data-category="Drama">Drama</button>
+                <button class="category-btn" data-category="Fantasy">Fantasy</button>
+                <button class="category-btn" data-category="Action">Action</button>
+                <button class="category-btn" data-category="BL">BL</button>
+            </div>
+
+            <div class="book-grid" id="discoverBooks"></div>
+
+            <div class="empty-state hidden" id="noSearchResults">
+                <div>✦</div>
+                <h3>No stories found</h3>
+                <p>Try another title or category.</p>
+            </div>
+
+        </section>
+
+        <!-- LIBRARY -->
+        <section class="page-section" id="library">
+
+            <div class="page-title">
+                <span class="eyebrow">YOUR PERSONAL COLLECTION</span>
+                <h1>My Library</h1>
+                <p>Stories you've started or saved.</p>
+            </div>
+
+            <div class="book-grid" id="libraryBooks"></div>
+
+            <div class="empty-state hidden" id="emptyLibrary">
+                <div>📚</div>
+                <h3>Your library is waiting</h3>
+                <p>Start reading a story and it will appear here.</p>
+                <button class="primary-btn" onclick="goToPage('discover')">
+                    Discover Books
+                </button>
+            </div>
+
+        </section>
+
+        <!-- FAVORITES -->
+        <section class="page-section" id="favorites">
+
+            <div class="page-title">
+                <span class="eyebrow">THE STORIES YOU LOVE</span>
+                <h1>Favorites ♥</h1>
+                <p>Your favorite stories, all in one place.</p>
+            </div>
+
+            <div class="book-grid" id="favoriteBooks"></div>
+
+            <div class="empty-state hidden" id="emptyFavorites">
+                <div>♡</div>
+                <h3>No favorites yet</h3>
+                <p>Tap the heart on a book to save it here.</p>
+                <button class="primary-btn" onclick="goToPage('discover')">
+                    Find a Story
+                </button>
+            </div>
+
+        </section>
+
+        <!-- PROFILE -->
+        <section class="page-section" id="profile">
+
+            <div class="page-title">
+                <span class="eyebrow">YOUR READING JOURNEY</span>
+                <h1>My Profile</h1>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-avatar">✦</div>
+                <h2 id="profileName">Story Lover</h2>
+                <p>Reader of the IRIVERSE</p>
+
+                <button class="secondary-btn" onclick="editProfile()">
+                    Edit Name
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h2 id="statReading">0</h2>
+                    <p>Reading</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2 id="statFavorites">0</h2>
+                    <p>Favorites</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2 id="statFinished">0</h2>
+                    <p>Finished</p>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <h3>Reading Settings</h3>
+
+                <button class="setting-item" onclick="toggleTheme()">
+                    <span>Appearance</span>
+                    <span id="themeLabel">Dark Mode ✦</span>
+                </button>
+
+                <button class="setting-item" onclick="resetProgress()">
+                    <span>Reset Reading Progress</span>
+                    <span>↻</span>
+                </button>
+
+                <button class="setting-item" onclick="clearFavorites()">
+                    <span>Remove All Favorites</span>
+                    <span>♡</span>
+                </button>
+            </div>
+           <!-- LOGOUT BUTTON -->
+            <button class="logout-btn" onclick="logoutIRIVERSE()">
+                🚪 Log Out
+            </button>
+
+
+        </section>
+
+    </main>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <div class="mobile-nav">
+        <button data-page="home" onclick="goToPage('home')">
+            <span>⌂</span>Home
+        </button>
+
+        <button data-page="discover" onclick="goToPage('discover')">
+            <span>⌕</span>Discover
+        </button>
+
+        <button data-page="library" onclick="goToPage('library')">
+            <span>▣</span>Library
+        </button>
+
+        <button data-page="favorites" onclick="goToPage('favorites')">
+            <span>♥</span>Favorites
+        </button>
+
+        <button data-page="profile" onclick="goToPage('profile')">
+            <span>♙</span>Profile
+        </button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

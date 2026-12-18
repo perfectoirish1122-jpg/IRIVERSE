@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Read | IRIVERSE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="reader-body">
+
+    <header class="reader-header">
+        <button onclick="window.location.href='index.html'">← Back</button>
+        <h2>IRIVERSE</h2>
+        <button onclick="toggleReaderTheme()">☾</button>
+    </header>
+
+    <main class="reader-container">
+
+        <div class="reader-book-info" id="readerBookInfo">
+            <div class="reader-cover" id="readerCover"></div>
+            <div>
+                <span class="eyebrow">NOW READING</span>
+                <h1 id="readerTitle">Loading story...</h1>
+                <p id="readerGenre"></p>
+                <button class="heart-btn" id="readerFavorite" onclick="toggleReaderFavorite()">
+                    ♡ Add to Favorites
+                </button>
+            </div>
+        </div>
+
+        <div class="chapter-navigation">
+            <button id="chapterSelectBtn" onclick="showChapterList()">
+                Chapters ▾
+            </button>
+
+            <select id="chapterSelect" onchange="loadChapter(this.value)">
+            </select>
+        </div>
+
+        <article class="story-content">
+
+            <div class="chapter-heading">
+                <span class="eyebrow" id="chapterNumber"></span>
+                <h2 id="chapterTitle"></h2>
+            </div>
+
+            <div class="story-text" id="storyText"></div>
+
+        </article>
+
+        <div class="reader-controls">
+            <button class="secondary-btn" id="previousChapter" onclick="previousChapter()">
+                ← Previous
+            </button>
+
+            <button class="primary-btn" id="nextChapter" onclick="nextChapter()">
+                Next Chapter →
+            </button>
+        </div>
+
+        <div class="reader-bottom">
+            <button onclick="changeFontSize(-1)">A−</button>
+            <span>Text Size</span>
+            <button onclick="changeFontSize(1)">A+</button>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

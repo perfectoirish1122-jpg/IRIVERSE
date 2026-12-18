@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRIVERSE | Welcome</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top, #29183c 0%, #100b18 40%, #070609 100%);
+    font-family: Arial, Helvetica, sans-serif;
+    color: #f7f0ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 22px;
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 440px;
+}
+
+.brand {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* UPDATED LOGO */
+.brand-symbol {
+    width: 110px;
+    height: 110px;
+    border: 1px solid #a66be0;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #49266b, #170e24);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin: 0 auto 13px;
+    box-shadow: 0 0 30px rgba(167, 100, 224, .18);
+}
+
+.brand-symbol img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.brand h1 {
+    font-size: 34px;
+    letter-spacing: 7px;
+    color: #d6adff;
+}
+
+.brand p {
+    color: #a99ab7;
+    font-size: 13px;
+    margin-top: 8px;
+    letter-spacing: 1px;
+}
+
+.login-card {
+    background: rgba(20, 14, 29, .96);
+    border: 1px solid #3b2850;
+    border-radius: 23px;
+    padding: 28px 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.4);
+}
+
+.welcome {
+    text-align: center;
+    margin-bottom: 23px;
+}
+
+.welcome h2 {
+    font-size: 24px;
+    margin-bottom: 9px;
+}
+
+.welcome p {
+    font-size: 14px;
+    color: #a99ab7;
+    line-height: 1.6;
+}
+
+.tabs {
+    display: flex;
+    background: #0b0811;
+    border: 1px solid #30203f;
+    border-radius: 12px;
+    padding: 5px;
+    margin-bottom: 24px;
+}
+
+.tabs button {
+    flex: 1;
+    border: none;
+    border-radius: 9px;
+    padding: 12px;
+    background: transparent;
+    color: #a99ab7;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.tabs button.active {
+    background: linear-gradient(135deg, #8c53c2, #61358a);
+    color: white;
+}
+
+.form-section {
+    display: none;
+}
+
+.form-section.active {
+    display: block;
+}
+
+.field {
+    margin-bottom: 17px;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    color: #d9c5ec;
+    margin-bottom: 8px;
+}
+
+.field input {
+    width: 100%;
+    border: 1px solid #443052;
+    background: #0b0811;
+    color: white;
+    padding: 14px;
+    border-radius: 11px;
+    font-size: 15px;
+    outline: none;
+}
+
+.field input:focus {
+    border-color: #b889e9;
+    box-shadow: 0 0 0 3px rgba(184, 137, 233, .1);
+}
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 72px;
+}
+
+.show-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: #c49ae8;
+    cursor: pointer;
+    font-size: 12px;
+    padding: 5px;
+}
+
+.submit-btn {
+    width: 100%;
+    border: none;
+    border-radius: 11px;
+    padding: 15px;
+    margin-top: 5px;
+    background: linear-gradient(135deg, #9b60d1, #693a95);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.submit-btn:active {
+    transform: scale(.98);
+}
+
+.message {
+    display: none;
+    text-align: center;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.message.show {
+    display: block;
+}
+
+.message.error {
+    background: #3a1724;
+    color: #ffb9c8;
+    border: 1px solid #693043;
+}
+
+.message.success {
+    background: #241639;
+    color: #d8b6ff;
+    border: 1px solid #573777;
+}
+
+.bottom-text {
+    text-align: center;
+    color: #84758f;
+    font-size: 12px;
+    margin-top: 20px;
+    line-height: 1.7;
+}
+
+.footer {
+    text-align: center;
+    font-size: 11px;
+    color: #6e607c;
+    margin-top: 20px;
+}
+
+@media (max-width: 380px) {
+    .login-card {
+        padding: 23px 17px;
+    }
+
+    .brand h1 {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-wrapper">
+
+    <!-- BRAND -->
+
+    <div class="brand">
+
+        <!-- YOUR IRIVERSE LOGO -->
+        <div class="brand-symbol">
+            <img src="iriverse.png" alt="IRIVERSE Logo">
+        </div>
+
+        <h1>IRIVERSE</h1>
+        <p>WHERE STORIES BECOME UNIVERSES</p>
+    </div>
+
+    <!-- LOGIN CARD -->
+
+    <div class="login-card">
+
+        <div class="welcome">
+            <h2 id="welcomeTitle">Welcome to IRIVERSE</h2>
+            <p id="welcomeSubtitle">
+                Sign in to continue your reading journey.
+            </p>
+        </div>
+
+        <!-- LOGIN / SIGN UP TABS -->
+
+        <div class="tabs">
+            <button id="loginTab" class="active" onclick="switchTab('login')">
+                Login
+            </button>
+
+            <button id="signupTab" onclick="switchTab('signup')">
+                Sign Up
+            </button>
+        </div>
+
+        <!-- LOGIN FORM -->
+
+        <form id="loginForm" class="form-section active">
+
+            <div class="field">
+                <label for="loginEmail">Email Address</label>
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="loginPassword">Password</label>
+
+                <div class="password-box">
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="show-password"
+                        onclick="togglePassword('loginPassword', this)">
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Login to IRIVERSE
+            </button>
+
+        </form>
+
+        <!-- SIGN UP FORM -->
+
+        <form id="signupForm" class="form-section">
+
+            <div class="field">
+                <label for="signupName">Reader Name</label>
+
+                <input
+                    type="text"
+                    id="signupName"
+                    placeholder="What should we call you?"
+                    autocomplete="name"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="signupEmail">Email Address</label>
+
+                <input
+                    type="email"
+                    id="signupEmail"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="signupPassword">Create Password</label>
+
+                <div class="password-box">
+                    <input
+                        type="password"
+                        id="signupPassword"
+                        placeholder="At least 6 characters"
+                        minlength="6"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="show-password"
+                        onclick="togglePassword('signupPassword', this)">
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="confirmPassword">Confirm Password</label>
+
+                <div class="password-box">
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Enter password again"
+                        minlength="6"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="show-password"
+                        onclick="togglePassword('confirmPassword', this)">
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Create My Account
+            </button>
+
+        </form>
+
+        <!-- STATUS MESSAGE -->
+
+        <div id="message" class="message"></div>
+
+        <div class="bottom-text">
+            Discover stories, explore new worlds,<br>
+            and find your next favorite book.
+        </div>
+
+    </div>
+
+    <div class="footer">
+        IRIVERSE © 2026 · YOUR STORY STARTS HERE ✦
+    </div>
+
+</div>
+
+<script>
+
+/* =====================================
+   IRIVERSE LOGIN SYSTEM
+===================================== */
+
+/* SWITCH BETWEEN LOGIN AND SIGN UP */
+
+function switchTab(tab) {
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
+
+    const loginTab = document.getElementById("loginTab");
+    const signupTab = document.getElementById("signupTab");
+
+    const title = document.getElementById("welcomeTitle");
+    const subtitle = document.getElementById("welcomeSubtitle");
+
+    hideMessage();
+
+    if (tab === "login") {
+        loginForm.classList.add("active");
+        signupForm.classList.remove("active");
+
+        loginTab.classList.add("active");
+        signupTab.classList.remove("active");
+
+        title.textContent = "Welcome Back";
+        subtitle.textContent = "Sign in to continue your reading journey.";
+    } else {
+        signupForm.classList.add("active");
+        loginForm.classList.remove("active");
+
+        signupTab.classList.add("active");
+        loginTab.classList.remove("active");
+
+        title.textContent = "Join IRIVERSE";
+        subtitle.textContent = "Create an account and discover your next story.";
+    }
+}
+
+/* SHOW / HIDE PASSWORD */
+
+function togglePassword(inputId, button) {
+    const input = document.getElementById(inputId);
+
+    if (input.type === "password") {
+        input.type = "text";
+        button.textContent = "Hide";
+    } else {
+        input.type = "password";
+        button.textContent = "Show";
+    }
+}
+
+/* DISPLAY MESSAGE */
+
+function showMessage(text, type) {
+    const message = document.getElementById("message");
+
+    message.textContent = text;
+    message.className = "message show " + type;
+}
+
+function hideMessage() {
+    const message = document.getElementById("message");
+
+    message.textContent = "";
+    message.className = "message";
+}
+
+/* ACCOUNT STORAGE */
+
+function getAccounts() {
+    try {
+        return JSON.parse(localStorage.getItem("iriverseAccounts")) || [];
+    } catch (error) {
+        return [];
+    }
+}
+
+/* SIGN UP */
+
+document.getElementById("signupForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("signupName").value.trim();
+    const email = document.getElementById("signupEmail").value.trim().toLowerCase();
+    const password = document.getElementById("signupPassword").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (name === "") {
+        showMessage("Please enter your reader name.", "error");
+        return;
+    }
+
+    if (password.length < 6) {
+        showMessage("Your password must be at least 6 characters.", "error");
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        showMessage("Your passwords do not match.", "error");
+        return;
+    }
+
+    const accounts = getAccounts();
+
+    const existingAccount = accounts.find(account => account.email === email);
+
+    if (existingAccount) {
+        showMessage("This email already has an account. Please login.", "error");
+        return;
+    }
+
+    const newAccount = {
+        name: name,
+        email: email,
+        password: password
+    };
+
+    accounts.push(newAccount);
+
+    localStorage.setItem("iriverseAccounts", JSON.stringify(accounts));
+
+    localStorage.setItem("iriverseName", name);
+    localStorage.setItem("iriverseUserEmail", email);
+    localStorage.setItem("iriverseLoggedIn", "true");
+
+    showMessage("Account created! Welcome to IRIVERSE.", "success");
+
+    setTimeout(function() {
+        window.location.href = "index.html";
+    }, 600);
+});
+
+/* LOGIN */
+
+document.getElementById("loginForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const password = document.getElementById("loginPassword").value;
+
+    const accounts = getAccounts();
+
+    const account = accounts.find(user =>
+        user.email === email && user.password === password
+    );
+
+    if (!account) {
+        showMessage("Email or password is incorrect. Please try again or sign up.", "error");
+        return;
+    }
+
+    localStorage.setItem("iriverseLoggedIn", "true");
+    localStorage.setItem("iriverseName", account.name);
+    localStorage.setItem("iriverseUserEmail", account.email);
+
+    showMessage("Login successful! Welcome back.", "success");
+
+    setTimeout(function() {
+        window.location.href = "index.html";
+    }, 500);
+});
+
+/* IMPORTANT:
+   This page deliberately does NOT automatically redirect
+   already-logged-in users. It always displays the login
+   or sign-up screen when opened.
+*/
+
+</script>
+
+</body>
+</html>
